@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Roadmap from './components/Roadmap.jsx';
@@ -33,11 +33,11 @@ function scrollToSection(hash, behavior = 'smooth') {
     header && (headerPosition === 'sticky' || headerPosition === 'fixed')
       ? header.getBoundingClientRect().height
       : 0;
-  const top = target.getBoundingClientRect().top + window.scrollY - headerOffset - 16;
+  const top = targetId === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY - headerOffset - 16;
 
   window.scrollTo({
     top: Math.max(0, top),
-    behavior,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : behavior,
   });
 }
 
@@ -87,21 +87,8 @@ function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-content">
-        <div className="hero-eyebrow-row">
-          <p className="eyebrow">বাংলা অনুশীলন ল্যাব</p>
-          <span className="brand-ecosystem">
-            টেক টকস বাংলা শেখার ইকোসিস্টেমের অংশ
-            <a
-              className="brand-ecosystem-link"
-              href="https://techtalksbangla.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              টেক টকস বাংলা
-            </a>
-          </span>
-        </div>
-        <h1>AI Integrator Bangla Lab</h1>
+        <p className="eyebrow" lang="en-GB">AN ENAMUL HAQUE ACADEMY INITIATIVE</p>
+        <h1 lang="en-GB">AI Integrator Bangla Lab</h1>
         <p className="hero-subtitle">ভবিষ্যৎ এআই ইন্টিগ্রেটরদের জন্য বাংলা অনুশীলন ল্যাব</p>
         <p className="hero-positioning">
           ব্যবসা প্রতিষ্ঠানগুলো নতুন এআই মডেল বানাতে চায় না। তারা তাদের বিদ্যমান ওয়েবসাইট,
@@ -109,30 +96,16 @@ function Hero() {
           করতে চায়। এই কাজটাই করে একজন এআই ইন্টিগ্রেটর।
         </p>
         <div className="hero-actions" aria-label="প্রধান কাজের লিংক">
-          <a className="button button-primary" href="#roadmap">
-            শেখা শুরু করুন
-          </a>
-          <a className="button button-secondary" href="#practice">
-            অনুশীলন ব্রিফ তৈরি করুন
-          </a>
-          <a className="button button-ghost" href="#portfolio">
-            পোর্টফোলিও প্রস্তুত করুন
-          </a>
+          <a className="button button-primary" href="#roadmap">শেখা শুরু করুন →</a>
+          <a className="button button-secondary" href="#practice">অনুশীলন ব্রিফ তৈরি করুন</a>
+          <a className="button button-ghost" href="#portfolio">পোর্টফোলিও প্রস্তুত করুন</a>
         </div>
       </div>
-      <aside className="hero-panel" aria-label="শেখার ল্যাবের মূল দিক">
-        <span className="panel-kicker">প্রথম সংস্করণ</span>
-        <h2>ভিডিও দেখা থেকে তৈরি করা পর্যন্ত</h2>
-        <p>
-          এই ল্যাব আপনাকে শুধু ভিডিও দেখায় না; ছোট কাজ, অনুশীলন, এজেন্ট প্যাক এবং
-          পোর্টফোলিও প্রস্তুতির পথে নিয়ে যায়।
-        </p>
-        <div className="panel-tags">
-          <span>কাস্টম জিপিটি</span>
-          <span>প্রম্পট</span>
-          <span>নলেজ বেস</span>
-          <span>পোর্টফোলিও</span>
-        </div>
+      <aside className="hero-panel academy-journey" aria-label="শেখার ল্যাবের মূল দিক">
+        <h2>কীভাবে শিখবেন?</h2>
+        <p>ভিডিও দেখা থেকে তৈরি করা পর্যন্ত</p>
+        <ol>{journeySteps.map((step, i) => <li key={step}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{step}</li>)}</ol>
+        <p className="journey-note">বিনামূল্যে শিখুন, নিজের হাতে তৈরি করুন।</p>
       </aside>
     </section>
   );
@@ -146,26 +119,6 @@ function CredibilityStrip() {
           {stat}
         </div>
       ))}
-    </section>
-  );
-}
-
-function Journey() {
-  return (
-    <section className="section section-light" aria-labelledby="journey-title">
-      <div className="section-heading">
-        <p className="eyebrow">শিক্ষার্থীর যাত্রা</p>
-        <h2 id="journey-title">ভিডিও দেখা থেকে তৈরি করা পর্যন্ত</h2>
-        <p>প্রতিটি ধাপ শিক্ষার্থীকে পরবর্তী ব্যবহারিক কাজের জন্য প্রস্তুত করে।</p>
-      </div>
-      <div className="journey-grid">
-        {journeySteps.map((step, index) => (
-          <article className="journey-card" key={step}>
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <h3>{step}</h3>
-          </article>
-        ))}
-      </div>
     </section>
   );
 }
@@ -233,21 +186,38 @@ function PlaceholderSections() {
   );
 }
 
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY >= 180);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  function goToTop() {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search + '#home');
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    document.getElementById('page-top')?.focus({ preventScroll: true });
+  }
+  return <button type="button" className="academy-top-button" hidden={!visible} onClick={goToTop}><span aria-hidden="true">↑</span> উপরে ফিরে যান</button>;
+}
+
 export default function App() {
   useSectionNavigation();
 
   return (
     <>
+      <a className="academy-skip" href="#main-content">মূল কনটেন্টে যান</a>
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <CredibilityStrip />
-        <Journey />
         <FeatureSection />
         <Roadmap />
         <PlaceholderSections />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
