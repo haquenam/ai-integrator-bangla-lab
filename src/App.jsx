@@ -88,8 +88,7 @@ function Hero() {
     <section className="hero" id="home">
       <div className="hero-content">
         <p className="eyebrow" lang="en-GB">AN ENAMUL HAQUE ACADEMY INITIATIVE</p>
-        <h1 lang="en-GB">AI Integrator Bangla Lab</h1>
-        <p className="hero-subtitle">ভবিষ্যৎ এআই ইন্টিগ্রেটরদের জন্য বাংলা অনুশীলন ল্যাব</p>
+        <h1>ভবিষ্যৎ এআই ইন্টিগ্রেটরদের জন্য বাংলা অনুশীলন ল্যাব</h1>
         <p className="hero-positioning">
           ব্যবসা প্রতিষ্ঠানগুলো নতুন এআই মডেল বানাতে চায় না। তারা তাদের বিদ্যমান ওয়েবসাইট,
           ফাইল, গ্রাহক বার্তা, নীতিমালা, পণ্য তালিকা এবং কাজের প্রক্রিয়ার সঙ্গে এআই যুক্ত

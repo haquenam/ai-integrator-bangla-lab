@@ -2767,3 +2767,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:20px;padding-top:23px}.academy-master-logo{width:175px}.site-header .brand strong{font-size:22px}.site-nav .academy-return{margin-left:0}.credibility-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.academy-wrap,main>.hero,main>.section,main>.roadmap-section,main>.placeholder-wrapper,.credibility-strip,.site-footer{width:calc(100% - 36px)}.academy-mast{align-items:flex-start;flex-direction:column;gap:10px;min-height:0;padding:14px 0}.lab-crest{width:50px;height:50px}.academy-master-logo{width:174px}.academy-nav-inner{flex-wrap:nowrap;overflow-x:auto;gap:16px;min-height:48px;padding-bottom:2px}.site-nav a{flex-shrink:0;font-size:13px}.hero{padding-bottom:24px}.hero h1{font-size:32px}.hero-panel.academy-journey{padding:20px}.feature-grid{grid-template-columns:1fr}.section-heading h2,.placeholder-section h2,.roadmap-layer-heading h2{font-size:23px}.academy-top-button{right:12px;bottom:12px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Shared Academy hero typography, November 2026. */
+.hero-content .eyebrow{font:700 12px/1.5 var(--sans);letter-spacing:.09em;color:var(--ox);margin:0 0 12px}
+.hero h1{font:700 40px/1.45 var(--bn);color:#14263D;letter-spacing:0;margin:0 0 11px}
+@media(max-width:800px){.hero h1{font-size:32px}}
+@media(max-width:540px){.hero h1{font-size:29px}}
